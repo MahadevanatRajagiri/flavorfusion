@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register - FlavorFusion{% endblock %}
+
+{% block extra_css %}
+<style>
+.ff-auth-card { max-width: 400px; margin: 0 auto; }
+.ff-auth-card .ff-card-title { text-align: center; margin-bottom: 24px; }
+.ff-auth-card form .ff-btn { width: 100%; margin-top: 8px; }
+.ff-auth-link { text-align: center; margin-top: 20px; font-size: 0.95rem; color: var(--ff-text-muted); }
+.ff-auth-link a { color: var(--ff-primary); font-weight: 600; text-decoration: none; }
+.ff-auth-link a:hover { text-decoration: underline; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ff-card ff-auth-card">
+    <h2 class="ff-card-title">Create account</h2>
+    <form method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+        <div class="ff-form-group">
+            <label for="id_full_name">Full name</label>
+            <input type="text" name="full_name" id="id_full_name" class="ff-input" value="{{ form.full_name.value|default:'' }}" required autocomplete="name">
+        </div>
+        <div class="ff-form-group">
+            <label for="id_email">Email</label>
+            <input type="email" name="email" id="id_email" class="ff-input" value="{{ form.email.value|default:'' }}" required autocomplete="email">
+        </div>
+        <div class="ff-form-group">
+            <label for="id_password1">Password</label>
+            <input type="password" name="password1" id="id_password1" class="ff-input" required autocomplete="new-password">
+        </div>
+        <div class="ff-form-group">
+            <label for="id_password2">Confirm password</label>
+            <input type="password" name="password2" id="id_password2" class="ff-input" required autocomplete="new-password">
+        </div>
+        <button type="submit" class="ff-btn ff-btn-primary">Register</button>
+    </form>
+    <p class="ff-auth-link">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

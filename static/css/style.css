@@ -1,0 +1,383 @@
+/* FlavorFusion - Design System */
+:root {
+  --ff-primary: #ea580c;
+  --ff-primary-dark: #c2410c;
+  --ff-primary-light: #f97316;
+  --ff-surface: #fff7ed;
+  --ff-bg: #fffbeb;
+  --ff-card: #ffffff;
+  --ff-text: #1c1917;
+  --ff-text-muted: #78716c;
+  --ff-border: #e7e5e4;
+  --ff-success: #16a34a;
+  --ff-danger: #dc2626;
+  --ff-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  --ff-shadow-lg: 0 20px 50px rgba(0,0,0,0.1);
+  --ff-radius: 16px;
+  --ff-radius-sm: 12px;
+  --ff-transition: 0.2s ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 50%, #ffedd5 100%);
+  font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  color: var(--ff-text);
+  line-height: 1.6;
+}
+
+/* Navbar */
+.ff-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+  padding: 12px 24px;
+  box-shadow: var(--ff-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.ff-navbar .ff-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.ff-navbar .ff-logo img { height: 40px; border-radius: 8px; }
+
+.ff-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ff-nav-links a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--ff-radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--ff-transition);
+}
+
+.ff-nav-links a:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* Cards */
+.ff-card {
+  background: var(--ff-card);
+  border-radius: var(--ff-radius);
+  padding: 32px;
+  box-shadow: var(--ff-shadow);
+  border: 1px solid var(--ff-border);
+}
+
+.ff-card-title { font-size: 1.5rem; font-weight: 700; color: var(--ff-text); margin-bottom: 8px; }
+.ff-card-subtitle { color: var(--ff-text-muted); font-size: 1rem; margin-bottom: 24px; }
+
+/* Forms */
+.ff-form-group { margin-bottom: 20px; text-align: left; }
+.ff-form-group label { display: block; font-weight: 600; color: var(--ff-text); margin-bottom: 8px; font-size: 0.9rem; }
+.ff-input, .ff-select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius-sm);
+  font-size: 1rem;
+  outline: none;
+  background: #fff;
+  transition: var(--ff-transition);
+}
+.ff-input:focus, .ff-select:focus {
+  border-color: var(--ff-primary);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+.ff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--ff-radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--ff-transition);
+  text-decoration: none;
+}
+
+.ff-btn-primary {
+  background: linear-gradient(135deg, var(--ff-primary) 0%, var(--ff-primary-dark) 100%);
+  color: #fff;
+}
+
+.ff-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.4);
+}
+
+.ff-btn-secondary {
+  background: #f5f5f4;
+  color: var(--ff-text);
+}
+
+.ff-btn-secondary:hover { background: #e7e5e4; }
+
+.ff-btn-danger { background: var(--ff-danger); color: #fff; }
+.ff-btn-danger:hover { filter: brightness(1.1); }
+
+/* Alerts */
+.ff-alert {
+  padding: 16px 20px;
+  border-radius: var(--ff-radius-sm);
+  margin-bottom: 16px;
+}
+
+.ff-alert-success { background: #dcfce7; color: #166534; }
+.ff-alert-error { background: #fee2e2; color: #991b1b; }
+.ff-alert-warning { background: #fef3c7; color: #92400e; }
+.ff-alert-info { background: #dbeafe; color: #1e40af; }
+
+/* Recipe boxes */
+.ff-recipe-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: var(--ff-radius-sm);
+  margin-bottom: 20px;
+  border: 1px solid var(--ff-border);
+  transition: var(--ff-transition);
+}
+
+.ff-recipe-box:hover { box-shadow: var(--ff-shadow); }
+.ff-recipe-box:last-child { margin-bottom: 0; }
+.ff-recipe-box .recipe-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border-left: 4px solid var(--ff-danger);
+  margin: 0;
+}
+.ff-recipe-box .recipe-error a { color: #dc2626; text-decoration: underline; }
+
+/* Markdown content in recipes */
+.ff-recipe-box h2 { font-size: 1.25rem; color: var(--ff-primary-dark); margin-top: 0; }
+.ff-recipe-box ul, .ff-recipe-box ol { margin: 12px 0; padding-left: 24px; }
+.ff-recipe-box p { margin: 8px 0; }
+
+/* Loading overlay */
+.ff-loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 251, 235, 0.95);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.ff-loading-overlay.ff-loading-visible { display: flex; }
+.ff-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--ff-border);
+  border-top-color: var(--ff-primary);
+  border-radius: 50%;
+  animation: ff-spin 0.9s linear infinite;
+}
+.ff-loading-text { font-size: 1.1rem; color: var(--ff-text-muted); font-weight: 500; }
+@keyframes ff-spin { to { transform: rotate(360deg); } }
+
+/* Logout nav button (styled as nav link) */
+.ff-nav-logout {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.9);
+  padding: 8px 16px;
+  border-radius: var(--ff-radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--ff-transition);
+}
+.ff-nav-logout:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* ===== Responsive ===== */
+
+/* --- Tablet (768px and below) --- */
+@media (max-width: 768px) {
+  /* Navbar */
+  .ff-navbar { padding: 12px 16px; }
+  .ff-navbar .ff-logo { font-size: 1.3rem; }
+  .ff-navbar .ff-logo img { height: 32px; }
+
+  /* Typography */
+  .ff-card-title { font-size: 1.3rem; }
+
+  /* Cards */
+  .ff-card { padding: 24px 20px; }
+
+  /* Recipe boxes */
+  .ff-recipe-box { padding: 20px 16px; }
+  .ff-recipe-box h2 { font-size: 1.15rem; }
+
+  /* Main content area */
+  main { padding: 28px 16px 48px !important; }
+
+  /* Footer */
+  footer { padding: 20px 16px !important; font-size: 0.85rem !important; }
+
+  /* History table - horizontal scroll wrapper */
+  .ff-history-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Team card */
+  .ff-team-card { padding: 20px 24px; }
+  .ff-team-card img { width: 56px; height: 56px; }
+}
+
+/* --- Mobile (480px and below) --- */
+@media (max-width: 480px) {
+  /* Navbar */
+  .ff-navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .ff-navbar .ff-logo {
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  .ff-nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ff-nav-links a,
+  .ff-nav-logout {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Typography */
+  .ff-card-title { font-size: 1.15rem; }
+  .ff-card-subtitle { font-size: 0.9rem; margin-bottom: 16px; }
+
+  /* Cards */
+  .ff-card {
+    padding: 20px 14px;
+    border-radius: var(--ff-radius-sm);
+  }
+
+  /* Hero section overrides */
+  .ff-hero { margin-bottom: 32px !important; }
+
+  /* Forms */
+  .ff-form-group label { font-size: 0.85rem; }
+  .ff-input, .ff-select { padding: 12px 14px; font-size: 0.95rem; }
+  .ff-btn { padding: 12px 20px; font-size: 0.95rem; }
+  .ff-form-row { grid-template-columns: 1fr !important; }
+
+  /* Main content */
+  main { padding: 20px 10px 40px !important; min-height: calc(100vh - 140px) !important; }
+
+  /* Alerts */
+  .ff-alert { padding: 12px 14px; font-size: 0.9rem; }
+
+  /* Recipe boxes */
+  .ff-recipe-box {
+    padding: 16px 12px;
+    margin-bottom: 14px;
+  }
+  .ff-recipe-box h2 { font-size: 1.05rem; }
+  .ff-recipe-box ul, .ff-recipe-box ol { padding-left: 18px; }
+  .ff-recipe-box p { font-size: 0.95rem; }
+
+  /* Save / action buttons */
+  .ff-save-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ff-recipe-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ff-recipe-actions .ff-btn,
+  .ff-save-actions .ff-btn { width: 100%; }
+
+  /* History table → card layout on mobile */
+  .ff-history-table,
+  .ff-history-table thead,
+  .ff-history-table tbody,
+  .ff-history-table tr,
+  .ff-history-table th,
+  .ff-history-table td {
+    display: block;
+    width: 100%;
+  }
+  .ff-history-table thead { display: none; }
+  .ff-history-table tr {
+    margin-bottom: 16px;
+    border: 1px solid var(--ff-border);
+    border-radius: var(--ff-radius-sm);
+    padding: 12px;
+    background: #fafaf9;
+  }
+  .ff-history-table td {
+    padding: 6px 0;
+    border: none;
+    text-align: left;
+  }
+  .ff-history-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--ff-text-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .ff-history-actions { flex-direction: row; }
+
+  /* Auth cards */
+  .ff-auth-card { max-width: 100% !important; }
+
+  /* Team card */
+  .ff-team-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 20px 16px;
+  }
+
+  /* Footer */
+  footer { padding: 16px 12px !important; font-size: 0.8rem !important; }
+
+  /* Loading overlay */
+  .ff-loading-text { font-size: 0.95rem; }
+  .ff-loading-spinner { width: 40px; height: 40px; }
+}
+
+/* --- Small phones (360px and below) --- */
+@media (max-width: 360px) {
+  .ff-navbar .ff-logo img { height: 28px; }
+  .ff-navbar .ff-logo { font-size: 1.05rem; gap: 6px; }
+  .ff-card { padding: 16px 10px; }
+  .ff-card-title { font-size: 1.05rem; }
+  body { font-size: 0.92rem; }
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About - FlavorFusion{% endblock %}
+
+{% block extra_css %}
+<style>
+.ff-about-section { max-width: 640px; margin: 0 auto 48px; }
+.ff-about-section p { color: var(--ff-text-muted); line-height: 1.7; margin-bottom: 16px; }
+.ff-about-section p:last-child { margin-bottom: 0; }
+.ff-team-card { display: inline-flex; align-items: center; gap: 20px; padding: 24px 32px; background: var(--ff-card); border-radius: var(--ff-radius); box-shadow: var(--ff-shadow); border: 1px solid var(--ff-border); }
+.ff-team-card img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--ff-border); }
+.ff-team-card h4 { margin: 0 0 4px; font-size: 1.1rem; }
+.ff-team-card p { margin: 0; font-size: 0.9rem; color: var(--ff-text-muted); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ff-card ff-about-section">
+    <h2 class="ff-card-title">About FlavorFusion</h2>
+    <p>FlavorFusion helps you discover delicious recipes based on the ingredients you already have. Our AI-powered assistant suggests meals, reduces food waste, and makes cooking simpler.</p>
+    <p>Our mission is to bring joy to cooking through smart, personalized recipe suggestions.</p>
+</div>
+<div style="text-align: center;">
+    <h3 style="font-size: 1.25rem; margin-bottom: 24px; color: var(--ff-text);">The team</h3>
+    <div class="ff-team-card">
+        <img src="https://ui-avatars.com/api/?name=Mahadevan&background=ea580c&color=fff" alt="Mahadevan Nair M P">
+        <div>
+            <h4>Mahadevan Nair M P</h4>
+            <p>Founder & CEO</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

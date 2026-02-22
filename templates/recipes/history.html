@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Search History - FlavorFusion{% endblock %}
+
+{% block extra_css %}
+<style>
+.ff-history-section { max-width: 800px; margin: 0 auto; }
+.ff-history-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+.ff-history-table th, .ff-history-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--ff-border); }
+.ff-history-table th { font-weight: 600; color: var(--ff-text-muted); font-size: 0.85rem; text-transform: uppercase; }
+.ff-history-table tr:hover { background: #fafaf9; }
+.ff-history-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ff-history-empty { text-align: center; padding: 48px 20px; color: var(--ff-text-muted); }
+.ff-clear-history { margin-top: 24px; width: 100%; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ff-card ff-history-section">
+    <h2 class="ff-card-title">Search history</h2>
+    {% if history %}
+    <table class="ff-history-table">
+        <thead>
+            <tr>
+                <th>Ingredients</th>
+                <th>Spice</th>
+                <th>Meal</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in history %}
+            <tr>
+                <td data-label="Ingredients">{{ entry.ingredients }}</td>
+                <td data-label="Spice">{{ entry.spice_level }}</td>
+                <td data-label="Meal">{{ entry.meal_type }}</td>
+                <td data-label="Actions">
+                    <div class="ff-history-actions">
+                        <form action="{% url 'rerun' %}" method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="ingredients" value="{{ entry.ingredients }}">
+                            <input type="hidden" name="spice_level" value="{{ entry.spice_level }}">
+                            <input type="hidden" name="meal_type" value="{{ entry.meal_type }}">
+                            <button type="submit" class="ff-btn ff-btn-secondary">Re-run</button>
+                        </form>
+                        <form action="{% url 'delete_history' entry.id %}" method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="ff-btn ff-btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <form action="{% url 'clear_history' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="ff-btn ff-btn-danger ff-clear-history">Clear all history</button>
+    </form>
+    {% else %}
+    <p class="ff-history-empty">No search history. Your past searches will appear here.</p>
+    {% endif %}
+</div>
+{% endblock %}

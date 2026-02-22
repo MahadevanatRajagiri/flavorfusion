@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Saved Recipes - FlavorFusion{% endblock %}
+
+{% block extra_css %}
+<style>
+.ff-saved-section { max-width: 720px; margin: 0 auto; }
+.ff-saved-empty { text-align: center; padding: 60px 20px; color: var(--ff-text-muted); }
+.ff-recipe-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ff-card ff-saved-section">
+    <h2 class="ff-card-title">{{ user.username }}'s saved recipes</h2>
+    {% if saved_recipes %}
+    {% for recipe in saved_recipes %}
+    <div class="ff-recipe-box">
+        <div class="recipe-content">{{ recipe.recipe_content | safe }}</div>
+        <div class="ff-recipe-actions">
+            <a href="{% url 'export_pdf' recipe.id %}" class="ff-btn ff-btn-secondary">Export PDF</a>
+            <form action="{% url 'delete_recipe' recipe.id %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="ff-btn ff-btn-danger">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="ff-saved-empty">No saved recipes yet. Generate recipes on the home page and save your favorites.</p>
+    {% endif %}
+</div>
+{% endblock %}

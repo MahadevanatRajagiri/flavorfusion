@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FlavorFusion - AI Recipe Generator{% endblock %}
+
+{% block extra_css %}
+<style>
+.ff-hero { max-width: 560px; margin: 0 auto 48px; }
+.ff-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 500px) { .ff-form-row { grid-template-columns: 1fr; } }
+.ff-submit { width: 100%; margin-top: 8px; }
+.ff-recipes-section { max-width: 720px; margin: 0 auto; }
+.ff-recipes-section h2 { margin-bottom: 24px; }
+.ff-save-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.ff-save-prompt { font-size: 0.9rem; color: var(--ff-text-muted); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="ff-loading-overlay" class="ff-loading-overlay" aria-hidden="true">
+  <div class="ff-loading-spinner" role="status" aria-label="Loading"></div>
+  <p class="ff-loading-text">Finding delicious recipes for you…</p>
+</div>
+
+<div class="ff-card ff-hero" style="max-width: 560px; margin: 0 auto 48px;">
+    <h1 class="ff-card-title" style="font-size: 1.75rem;">Your AI Recipe Assistant</h1>
+    <p class="ff-card-subtitle">Enter ingredients you have on hand — we'll suggest delicious recipes.</p>
+    <form id="ff-recipe-form" action="{% url 'home' %}" method="post">
+        {% csrf_token %}
+        <div class="ff-form-group">
+            <label for="id_ingredients">Ingredients</label>
+            {{ form.ingredients }}
+        </div>
+        <div class="ff-form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="ff-form-group">
+                <label for="id_spicy">Spice level</label>
+                {{ form.spicy }}
+            </div>
+            <div class="ff-form-group">
+                <label for="id_meal_type">Meal type</label>
+                {{ form.meal_type }}
+            </div>
+        </div>
+        <button type="submit" class="ff-btn ff-btn-primary ff-submit">Generate recipes</button>
+    </form>
+</div>
+
+{% if recipes %}
+<section class="ff-card ff-recipes-section" style="max-width: 720px; margin: 0 auto;">
+    <h2 class="ff-card-title" style="margin-bottom: 24px;">AI-generated recipes</h2>
+    {% for recipe in recipes %}
+    <div class="ff-recipe-box">
+        {{ recipe | safe }}
+        {% if "recipe-error" not in recipe %}
+        <div class="ff-save-actions">
+            {% if user.is_authenticated %}
+            <form action="{% url 'save_recipe' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <input type="hidden" name="recipe_content" value="{{ recipe }}">
+                <button type="submit" class="ff-btn ff-btn-secondary">Save recipe</button>
+            </form>
+            {% else %}
+            <p class="ff-save-prompt">Log in to save recipes.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var form = document.getElementById('ff-recipe-form');
+  var overlay = document.getElementById('ff-loading-overlay');
+  if (form && overlay) {
+    form.addEventListener('submit', function() {
+      overlay.classList.add('ff-loading-visible');
+      overlay.setAttribute('aria-hidden', 'false');
+    });
+  }
+});
+</script>
+{% endblock %}

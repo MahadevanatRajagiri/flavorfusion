@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Page Not Found - FlavorFusion{% endblock %}
+
+{% block extra_css %}
+<style>
+.ff-error-card { max-width: 480px; margin: 48px auto; text-align: center; }
+.ff-error-icon { font-size: 4rem; margin-bottom: 16px; opacity: 0.8; }
+.ff-error-card h2 { color: var(--ff-text); margin-bottom: 12px; }
+.ff-error-card p { color: var(--ff-text-muted); margin-bottom: 24px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ff-card ff-error-card">
+    <div class="ff-error-icon">🍳</div>
+    <h2>Page not found</h2>
+    <p>The page you're looking for may have been moved or doesn't exist.</p>
+    <a href="{% url 'home' %}" class="ff-btn ff-btn-primary">Back to home</a>
+</div>
+{% endblock %}

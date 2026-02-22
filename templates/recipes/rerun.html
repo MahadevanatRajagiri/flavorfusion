@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Re-run search - FlavorFusion{% endblock %}
+
+{% block extra_css %}
+<style>
+.ff-rerun-card { max-width: 560px; margin: 0 auto; }
+.ff-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 500px) { .ff-form-row { grid-template-columns: 1fr; } }
+.ff-submit { width: 100%; margin-top: 8px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="ff-loading-overlay" class="ff-loading-overlay" aria-hidden="true">
+  <div class="ff-loading-spinner" role="status" aria-label="Loading"></div>
+  <p class="ff-loading-text">Finding delicious recipes for you…</p>
+</div>
+
+<div class="ff-card ff-rerun-card">
+    <h2 class="ff-card-title">Re-run your search</h2>
+    <p class="ff-card-subtitle">Update ingredients or preferences and generate new recipes.</p>
+    <form id="ff-recipe-form" action="{% url 'home' %}" method="post">
+        {% csrf_token %}
+        <div class="ff-form-group">
+            <label for="id_ingredients">Ingredients</label>
+            <input type="text" name="ingredients" id="id_ingredients" class="ff-input" value="{{ history.ingredients }}" placeholder="e.g. chicken, rice, tomatoes..." required>
+        </div>
+        <div class="ff-form-row">
+            <div class="ff-form-group">
+                <label for="id_spicy">Spice level</label>
+                <select name="spicy" id="id_spicy" class="ff-select">
+                    <option value="Mild" {% if history.spice_level == 'Mild' %}selected{% endif %}>Mild 🌶</option>
+                    <option value="Medium" {% if history.spice_level == 'Medium' %}selected{% endif %}>Medium 🌶🌶</option>
+                    <option value="Very Spicy" {% if history.spice_level == 'Very Spicy' %}selected{% endif %}>Very Spicy 🌶🌶🌶</option>
+                </select>
+            </div>
+            <div class="ff-form-group">
+                <label for="id_meal_type">Meal type</label>
+                <select name="meal_type" id="id_meal_type" class="ff-select">
+                    <option value="Breakfast" {% if history.meal_type == 'Breakfast' %}selected{% endif %}>Breakfast</option>
+                    <option value="Lunch" {% if history.meal_type == 'Lunch' %}selected{% endif %}>Lunch</option>
+                    <option value="Dinner" {% if history.meal_type == 'Dinner' %}selected{% endif %}>Dinner</option>
+                    <option value="Appetizer" {% if history.meal_type == 'Appetizer' %}selected{% endif %}>Appetizer</option>
+                    <option value="Dessert" {% if history.meal_type == 'Dessert' %}selected{% endif %}>Dessert</option>
+                    <option value="Beverage" {% if history.meal_type == 'Beverage' %}selected{% endif %}>Beverage</option>
+                    <option value="Snack" {% if history.meal_type == 'Snack' %}selected{% endif %}>Snack</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="ff-btn ff-btn-primary ff-submit">Generate recipes</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var form = document.getElementById('ff-recipe-form');
+  var overlay = document.getElementById('ff-loading-overlay');
+  if (form && overlay) {
+    form.addEventListener('submit', function() {
+      overlay.classList.add('ff-loading-visible');
+      overlay.setAttribute('aria-hidden', 'false');
+    });
+  }
+});
+</script>
+{% endblock %}
